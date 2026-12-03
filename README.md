@@ -6,7 +6,7 @@
 
 <p align="center"><i>Balance through hormones</i></p>
 
-<p align="center"><b><a href="https://themis-endocris.stark-kodex.workers.dev">Launch the Simulator</a></b></p>
+<p align="center"><b><a href="https://hermes-endocris.stark-kodex.workers.dev/">Launch Endocris</a></b></p>
 
 <p align="center">
   <a href="#about">About</a> ·
