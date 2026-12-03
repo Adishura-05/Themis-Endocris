@@ -1253,8 +1253,7 @@ function buildLab(id,el){
     var chars='Deep voice, facial and body hair, broader shoulders, muscle growth.';
     el.innerHTML='<div class="labtitle">Secondary sexual characters</div><div class="labhint"><b>Testosterone</b> brings the secondary sexual characters:<br><br>'+chars+'</div>'+
       '<div class="labtitle" style="margin-top:18px">Testosterone and body hair</div>'+
-      '<div class="seg2" id="hairSeg"><button data-h="0" class="on">Before puberty</button><button data-h="1">After puberty</button></div>'+
-      '<canvas class="ovcv" id="hair-cv" style="height:clamp(300px,52vh,560px)"></canvas>'+
+      hairCardsHTML()+
       '<div class="labhint">At puberty, testosterone makes hair grow on the face (moustache and beard), in the armpits and in the pubic region.</div>'+
       '<div class="labtitle" style="margin-top:18px">Testosterone and sperm formation</div>'+
       slider('t-sp','Testosterone level',0,100,70)+gaugeHTML('Sperm formation')+
@@ -1278,41 +1277,29 @@ function buildLab(id,el){
     el.querySelector('#t-sp').oninput=function(e){upSp(+e.target.value);};upSp(70);
     var tlvl={v:20};PST[id]=tlvl;
     el.querySelector('#t-lvl').oninput=function(e){tlvl.v=+e.target.value;};
-    var hs=el.querySelector('#hairSeg');
-    hs.onclick=function(e){var b=e.target.closest('button');if(!b)return;HAIR.target=+b.dataset.h;
-      [].forEach.call(hs.children,function(x){x.classList.toggle('on',x===b);});};
-    DEMO[id]=function(){var pc=document.getElementById('pitch-cv');if(pc)drawPitchWave(pc,tlvl.v);
-      var hc=document.getElementById('hair-cv');if(hc)drawHairCV(hc);};
+    DEMO[id]=function(){var pc=document.getElementById('pitch-cv');if(pc)drawPitchWave(pc,tlvl.v);};
+    fillHairCards(el);
     applyLarynxURL(SUPABASE_IMAGES.larynx||'');
     wireLarynxUrlField();
   }
 }
-/* Testosterone and body hair: the male body model before and after puberty, cross-faded, with labels */
-var HAIR={f:0,target:0},HAIR_PICS=null;
-function drawHairCV(cv){
-  if(typeof HAIR_IMGS==='undefined')return;
-  if(!HAIR_PICS)HAIR_PICS=HAIR_IMGS.map(function(u){var im=new Image();im.src=u;return im;});
-  if(!HAIR_PICS.every(function(im){return im.complete&&im.naturalWidth;}))return;
-  HAIR.f+=(HAIR.target-HAIR.f)*0.12;if(Math.abs(HAIR.target-HAIR.f)<0.002)HAIR.f=HAIR.target;
-  var dpr=Math.min(window.devicePixelRatio||1,2),rc=cv.getBoundingClientRect();if(rc.width<2)return;
-  var w=rc.width,h=rc.height;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
-  var g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
-  var U=UIS(),fs=Math.round(12.5*U),narrow=w<520;g.font='500 '+fs+'px "IBM Plex Sans",system-ui,sans-serif';
-  var names=narrow?['Facial hair','Armpit hair','Pubic hair']:['Moustache and beard','Armpit hair','Pubic hair'];
-  var colW=Math.max.apply(null,names.map(function(t){return g.measureText(t).width;}))+22*U;
-  var asp=(typeof HAIR_ASPECT!=='undefined'?HAIR_ASPECT:720/880),dh=h,dw=dh*asp;if(dw>w-colW){dw=w-colW;dh=dw/asp;}
-  if(h-dh>12&&!cv._fit){cv._fit=1;cv.style.height=Math.ceil(dh)+'px';}   // no empty band under the picture on narrow screens
-  var ox=Math.max(0,(w-colW-dw)/2),oy=(h-dh)/2;
-  g.globalAlpha=1;g.drawImage(HAIR_PICS[0],ox,oy,dw,dh);
-  if(HAIR.f>0.001){g.globalAlpha=HAIR.f;g.drawImage(HAIR_PICS[1],ox,oy,dw,dh);g.globalAlpha=1;}
-  var lx=ox+dw+10*U;g.textBaseline='middle';
-  [[names[0],'face'],[names[1],'armpit'],[names[2],'pubic']].forEach(function(L){
-    var a=HAIR_ANCH[L[1]],px=ox+a[0]*dw,py=oy+a[1]*dh;
-    g.globalAlpha=0.35+0.65*HAIR.f;
-    g.strokeStyle='rgba(232,234,237,.55)';g.lineWidth=1;g.beginPath();g.moveTo(px,py);g.lineTo(lx-4*U,py);g.stroke();
-    g.fillStyle='#e8eaed';g.beginPath();g.arc(px,py,2.6*U,0,6.2832);g.fill();
-    g.fillText(L[0],lx,py);g.globalAlpha=1;});
+/* Testosterone and body hair: two cards, the male body model before and after puberty (whole body, nothing cropped).
+   Numbered markers with short pointer lines sit beside each hair region on the "after" body; a legend explains them. */
+var HAIR_MARKS=[['face',0.17,0.0,'Facial hair: moustache and beard',0.06],['armpit',0.19,-0.02,'Armpit hair',0.04],['pubic',0.2,0.0,'Pubic hair',0.09]];
+function hairCardsHTML(){
+  if(typeof HAIR_IMGS==='undefined')return '';
+  var lines='',marks='';
+  HAIR_MARKS.forEach(function(m,i){var a=HAIR_ANCH[m[0]],mx=Math.min(0.94,a[0]+m[1]),my=a[1]+m[2];
+    var sx=a[0]+m[4],sy=a[1]+(my-a[1])*(m[4]/Math.max(1e-6,mx-a[0]));   // start just outside the hair, so the line never covers it
+    lines+='<line x1="'+(sx*100)+'" y1="'+(sy*100)+'" x2="'+(mx*100)+'" y2="'+(my*100)+'"/>';
+    marks+='<span class="hmark" style="left:'+(mx*100)+'%;top:'+(my*100)+'%">'+(i+1)+'</span>';});
+  return '<div class="hairgrid">'+
+    '<figure class="haircard"><div class="hairfig"><img alt="Male body before puberty" data-hair="0"></div><figcaption>Before puberty</figcaption></figure>'+
+    '<figure class="haircard"><div class="hairfig"><img alt="Male body after puberty with facial, armpit and pubic hair" data-hair="1">'+
+      '<svg class="hlines" viewBox="0 0 100 100" preserveAspectRatio="none">'+lines+'</svg>'+marks+'</div><figcaption>After puberty</figcaption></figure>'+
+    '</div><ol class="hairlegend">'+HAIR_MARKS.map(function(m,i){return '<li><span class="hmark">'+(i+1)+'</span>'+m[3]+'</li>';}).join('')+'</ol>';
 }
+function fillHairCards(el){[].forEach.call(el.querySelectorAll('img[data-hair]'),function(im){im.src=HAIR_IMGS[+im.dataset.hair];});}
 var PART={},ACT={},UTON=false,THYSWELL=0,GOI=0,GHVAL=50,ADRHR=72;
 var PCOL={thyroid:[255,182,72],pancreas:[77,182,224],adrenal:[255,106,90],pituitary:[143,208,255],parathyroid:[230,210,74],pineal:[154,134,230],ovaries:[229,143,176],testes:[127,200,230],uterus:[228,120,120]};
 var CALC_PARTICLES=[],CALC_SPAWN_ACC=0;
