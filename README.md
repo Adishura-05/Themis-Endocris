@@ -67,7 +67,7 @@ It runs in any modern browser on phones, tablets, laptops and classroom smart pa
 | Adrenal | Adrenaline and the fight-or-flight response | Stress trigger with a beating 3D heart |
 | Pancreas | Insulin and glucagon; blood glucose feedback | Insulin and glucagon sliders, meal and fasting, live glucose trace |
 | Ovary | Estrogen and progesterone | Ovulation sequence; breast development from puberty to menopause |
-| Testis | Testosterone | Body hair before and after puberty; sperm forming in the tubule; voice change |
+| Testis | Testosterone | Puberty switch grows facial, armpit and pubic hair; sperm forming in the tubule; voice change |
 | Uterus | Oxytocin from the posterior pituitary; positive feedback | Contractions on and off |
 
 **Concepts:** Endocrine and Exocrine Glands · Hormones as Chemical Messengers · Target Organs · Hypothalamus–Pituitary Control · Negative and Positive Feedback · Homeostasis · Blood Glucose Regulation · Iodine and Goitre · Calcium Balance · Fight-or-Flight Response · Growth Hormone Disorders · Diabetes Mellitus and Insipidus · Secondary Sexual Characters · Ovulation · Spermatogenesis · Puberty, Pregnancy and Menopause
@@ -138,7 +138,7 @@ HTML · CSS · JavaScript · WebGL · Canvas 2D · glTF · Cloudflare Pages
 | Growth figure, male | [Free Pack - Male Base Mesh](https://www.fab.com/listings/6ea2f53a-fe66-4c16-8a6b-7ffa2037075c) | [PolyOne Studio](https://www.fab.com/sellers/PolyOne%20Studio) | Free via Fab |
 | Growth figure, female | [Free Pack - Female Base Mesh](https://www.fab.com/listings/ed8bc44c-7edb-4ebb-bc10-1f720798b0b8) | [PolyOne Studio](https://www.fab.com/sellers/PolyOne%20Studio) | Free via Fab |
 
-The bodies were scaled to one frame, decimated for the browser and given the glands; the female body was turned to face forward. The breast model was rendered as still views for puberty, adulthood, pregnancy and menopause, with the breast reshaped for each stage. The Male Body model was rendered before and after puberty with facial, armpit and pubic hair painted on. The sperm model's swimming animation was rendered as frames and placed in the seminiferous tubule. The heart has an animated cardiac cycle, and the growth figures were reshaped to show dwarfism and gigantism. Licences: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The bodies were scaled to one frame, decimated for the browser and given the glands; the female body was turned to face forward. The breast model was rendered as still views for puberty, adulthood, pregnancy and menopause, with the breast reshaped for each stage. The Male Body model was rendered in 11 stages of puberty, with pubic, armpit and facial hair growing in that order. The sperm model's swimming animation was rendered as frames and placed in the seminiferous tubule. The heart has an animated cardiac cycle, and the growth figures were reshaped to show dwarfism and gigantism. Licences: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 </details>
 

@@ -31,7 +31,7 @@
 - New male and female bodies (Male base mesh by bhagath2005, Female base mesh by Drazen).
 - Breast development rendered from the Human Female Breast Anatomy model (Anatomy by Doctor Jana).
 - Sperm model (Mercado Tres D) with its swimming animation inside the seminiferous tubule.
-- Testosterone and body hair: the Male Body model (Alexander Antipov) before and after puberty, with facial, armpit and pubic hair.
+- Testosterone and body hair: the Male Body model (Alexander Antipov) with a puberty switch and slider; pubic, armpit and facial hair grow in that order.
 - Hormone cards with target organ and the effects of too much and too little.
 - Regulation cards showing each gland's negative or positive feedback loop.
 - Disorders card on every gland, with "Show in simulation" opening the matching simulation state.
