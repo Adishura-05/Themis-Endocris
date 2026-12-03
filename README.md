@@ -31,7 +31,7 @@ Themis Endocris is an interactive endocrine system simulator for biology classro
 | Home | Where each gland sits: a rotatable 3D body with realistic glands seen through the skin |
 | Overview | What the gland does, the key point to remember, and its disorders |
 | Hormones | Each hormone's target, the effect of too much and too little, and its feedback loop |
-| Functions | Simulations: blood glucose, metabolic rate, blood calcium, heart rate, growth, ovulation, breast development, sperm formation |
+| Functions | Simulations: blood glucose, metabolic rate, blood calcium, heart rate, growth, ovulation, breast development, body hair, sperm formation |
 
 It runs in any modern browser on phones, tablets, laptops and classroom smart panels, or offline from a single HTML file.
 
@@ -67,7 +67,7 @@ It runs in any modern browser on phones, tablets, laptops and classroom smart pa
 | Adrenal | Adrenaline and the fight-or-flight response | Stress trigger with a beating 3D heart |
 | Pancreas | Insulin and glucagon; blood glucose feedback | Insulin and glucagon sliders, meal and fasting, live glucose trace |
 | Ovary | Estrogen and progesterone | Ovulation sequence; breast development from puberty to menopause |
-| Testis | Testosterone | Testosterone slider; sperm forming in the tubule; voice change |
+| Testis | Testosterone | Body hair before and after puberty; sperm forming in the tubule; voice change |
 | Uterus | Oxytocin from the posterior pituitary; positive feedback | Contractions on and off |
 
 **Concepts:** Endocrine and Exocrine Glands · Hormones as Chemical Messengers · Target Organs · Hypothalamus–Pituitary Control · Negative and Positive Feedback · Homeostasis · Blood Glucose Regulation · Iodine and Goitre · Calcium Balance · Fight-or-Flight Response · Growth Hormone Disorders · Diabetes Mellitus and Insipidus · Secondary Sexual Characters · Ovulation · Spermatogenesis · Puberty, Pregnancy and Menopause
@@ -132,12 +132,13 @@ HTML · CSS · JavaScript · WebGL · Canvas 2D · glTF · Cloudflare Pages
 | Male body | [Male base mesh](https://skfb.ly/op99q) | [bhagath2005](https://sketchfab.com/bhagath2005) | CC BY 4.0 |
 | Female body | [Female base mesh](https://skfb.ly/6V8Pz) | [Drazen](https://sketchfab.com/drazenk) | CC BY-SA 4.0 |
 | Breast development | [Human Female Breast Anatomy](https://skfb.ly/NOn6) | [Anatomy by Doctor Jana](https://sketchfab.com/docjana) | CC BY 4.0 |
+| Body hair | [Male Body](https://sketchfab.com/3d-models/male-body-15a422001834483c9750ce6117d59cc1) | [Alexander Antipov](https://sketchfab.com/Dessen) | CC BY 4.0 |
 | Sperm | [Sperm](https://skfb.ly/6sEAS) | [Mercado Tres D](https://sketchfab.com/DavidMercado) | CC BY 4.0 |
 | Beating heart | [Realistic Human Heart](https://skfb.ly/oyBCT) | [neshallads](https://sketchfab.com/neshallads) | CC BY 4.0 |
 | Growth figure, male | [Free Pack - Male Base Mesh](https://www.fab.com/listings/6ea2f53a-fe66-4c16-8a6b-7ffa2037075c) | [PolyOne Studio](https://www.fab.com/sellers/PolyOne%20Studio) | Free via Fab |
 | Growth figure, female | [Free Pack - Female Base Mesh](https://www.fab.com/listings/ed8bc44c-7edb-4ebb-bc10-1f720798b0b8) | [PolyOne Studio](https://www.fab.com/sellers/PolyOne%20Studio) | Free via Fab |
 
-The bodies were scaled to one frame, decimated for the browser and given the glands; the female body was turned to face forward. The breast model was rendered as still views for puberty, adulthood, pregnancy and menopause, with the breast reshaped for each stage. The sperm model's swimming animation was rendered as frames and placed in the seminiferous tubule. The heart has an animated cardiac cycle, and the growth figures were reshaped to show dwarfism and gigantism. Licences: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The bodies were scaled to one frame, decimated for the browser and given the glands; the female body was turned to face forward. The breast model was rendered as still views for puberty, adulthood, pregnancy and menopause, with the breast reshaped for each stage. The Male Body model was rendered before and after puberty with facial, armpit and pubic hair painted on. The sperm model's swimming animation was rendered as frames and placed in the seminiferous tubule. The heart has an animated cardiac cycle, and the growth figures were reshaped to show dwarfism and gigantism. Licences: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 </details>
 
